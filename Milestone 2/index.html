@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase - E-Commerce Store</title>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #222;
+}
+
+.navbar {
+  background: #172554;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links button {
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  padding: 8px;
+}
+
+.cart-badge {
+  background: #f97316;
+  border-radius: 50%;
+  padding: 4px 8px;
+  margin-left: 5px;
+}
+
+button {
+  border: none;
+  background: #2563eb;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.container {
+  width: 90%;
+  max-width: 1250px;
+  margin: 30px auto;
+}
+
+.hero {
+  background: linear-gradient(120deg, #1e3a8a, #3b82f6);
+  color: white;
+  padding: 65px 20px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.section-title {
+  margin: 30px 0 22px;
+  font-size: 28px;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  font-size: 15px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.product-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.product-card h3 {
+  font-size: 15px;
+  min-height: 55px;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #2563eb;
+  font-size: 21px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.rating {
+  color: #e99b00;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.product-card button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.details-link {
+  color: #2563eb;
+  cursor: pointer;
+  margin-top: 12px;
+  font-weight: bold;
+  background: transparent;
+}
+
+.details-page {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  margin: 40px auto;
+  max-width: 1100px;
+  width: 90%;
+}
+
+.details-page img {
+  width: 40%;
+  height: 380px;
+  object-fit: contain;
+}
+
+.details-info {
+  flex: 1;
+}
+
+.details-info h1 {
+  margin-bottom: 15px;
+}
+
+.details-info p {
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.cart-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  gap: 20px;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-info h3 {
+  margin-bottom: 10px;
+}
+
+.cart-info p {
+  margin: 8px 0;
+}
+
+.quantity {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.quantity button {
+  padding: 6px 13px;
+}
+
+.remove-button {
+  background: #dc2626;
+}
+
+.cart-summary {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+.cart-summary h2,
+.cart-summary h3,
+.cart-summary p {
+  margin-bottom: 20px;
+}
+
+.cart-summary button {
+  width: 100%;
+}
+
+.empty-cart,
+.message {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.empty-cart h1 {
+  margin-bottom: 15px;
+}
+
+.shop-button {
+  margin-top: 20px;
+}
+
+.back-button {
+  background: #64748b;
+  margin-bottom: 20px;
+}
+
+footer {
+  background: #172554;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 50px;
+}
+
+@media(max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cart-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 600px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-links button {
+    font-size: 13px;
+    padding: 6px;
+  }
+
+  .hero {
+    padding: 40px 15px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-page {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .details-page img {
+    width: 100%;
+    height: 250px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .quantity {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+const { useState, useEffect } = React;
+
+const API = "https://fakestoreapi.com";
+
+function App() {
+
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
+  const [sort, setSort] = useState("");
+
+  const [page, setPage] = useState("home");
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch products and categories
+
+  useEffect(() => {
+
+    async function fetchData() {
+
+      try {
+        setLoading(true);
+        setError("");
+
+        const [productResponse, categoryResponse] =
+          await Promise.all([
+            fetch(`${API}/products`),
+            fetch(`${API}/products/categories`)
+          ]);
+
+        if (!productResponse.ok || !categoryResponse.ok) {
+          throw new Error("API request failed");
+        }
+
+        const productData = await productResponse.json();
+        const categoryData = await categoryResponse.json();
+
+        setProducts(productData);
+        setCategories(categoryData);
+
+      } catch (err) {
+
+        setError("Unable to load products. Please check your internet connection.");
+
+      } finally {
+
+        setLoading(false);
+
+      }
+    }
+
+    fetchData();
+
+  }, []);
+
+  // Save cart in localStorage
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  // Add to cart
+
+  function addToCart(product) {
+
+    setCart(previousCart => {
+
+      const existing = previousCart.find(
+        item => item.id === product.id
+      );
+
+      if (existing) {
+
+        return previousCart.map(item =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+
+      }
+
+      return [
+        ...previousCart,
+        { ...product, quantity: 1 }
+      ];
+
+    });
+
+    alert("Product added to cart!");
+
+  }
+
+  // Increase quantity
+
+  function increaseQuantity(id) {
+
+    setCart(previousCart =>
+      previousCart.map(item =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
+    );
+
+  }
+
+  // Decrease quantity
+
+  function decreaseQuantity(id) {
+
+    setCart(previousCart =>
+      previousCart
+        .map(item =>
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        )
+        .filter(item => item.quantity > 0)
+    );
+
+  }
+
+  // Remove item
+
+  function removeItem(id) {
+
+    setCart(previousCart =>
+      previousCart.filter(item => item.id !== id)
+    );
+
+  }
+
+  // Cart count
+
+  const cartCount = cart.reduce(
+    (total, item) => total + item.quantity, 0
+  );
+
+  // Grand total
+
+  const cartTotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity, 0
+  );
+
+  // Search, filter and sort
+
+  let filteredProducts = products.filter(product => {
+
+    const matchesSearch = product.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesCategory =
+      category === "all" || product.category === category;
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  if (sort === "low") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  }
+
+  // Open product details
+
+  async function showDetails(id) {
+
+    setLoading(true);
+    setError("");
+    setSelectedProduct(null);
+    setPage("details");
+
+    try {
+
+      const response = await fetch(`${API}/products/${id}`);
+
+      if (!response.ok) {
+        throw new Error("Product not found");
+      }
+
+      const data = await response.json();
+
+      if (!data.id) {
+        throw new Error("Product not found");
+      }
+
+      setSelectedProduct(data);
+
+    } catch (err) {
+
+      setError("Unable to load product details.");
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  }
+
+  // Navbar
+
+  function Navbar() {
+
+    return (
+      <nav className="navbar">
+
+        <div
+          className="logo"
+          onClick={() => setPage("home")}
+        >
+          ShopEase
+        </div>
+
+        <div className="nav-links">
+
+          <button onClick={() => setPage("home")}>
+            Home
+          </button>
+
+          <button onClick={() => setPage("cart")}>
+            🛒 Cart
+            <span className="cart-badge">
+              {cartCount}
+            </span>
+          </button>
+
+        </div>
+
+      </nav>
+    );
+
+  }
+
+  // Product card
+
+  function ProductCard({ product }) {
+
+    return (
+
+      <div className="product-card">
+
+        <img
+          src={product.image}
+          alt={product.title}
+          onClick={() => showDetails(product.id)}
+        />
+
+        <h3>{product.title}</h3>
+
+        <p className="price">
+          ${product.price.toFixed(2)}
+        </p>
+
+        <p className="rating">
+          ⭐ {product.rating.rate} / 5
+          ({product.rating.count} reviews)
+        </p>
+
+        <button onClick={() => addToCart(product)}>
+          Add to Cart
+        </button>
+
+        <button
+          className="details-link"
+          onClick={() => showDetails(product.id)}
+        >
+          View Details
+        </button>
+
+      </div>
+
+    );
+
+  }
+
+  // Home page
+
+  function Home() {
+
+    return (
+
+      <div className="container">
+
+        <section className="hero">
+
+          <h1>Welcome to ShopEase</h1>
+
+          <p>
+            Discover amazing products at great prices.
+          </p>
+
+        </section>
+
+        <h2 className="section-title">
+          Our Products
+        </h2>
+
+        <div className="filters">
+
+          <input
+            type="text"
+            placeholder="Search products..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+
+          <select
+            value={category}
+            onChange={e => setCategory(e.target.value)}
+          >
+
+            <option value="all">All Categories</option>
+
+            {categories.map(cat => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+
+          </select>
+
+          <select
+            value={sort}
+            onChange={e => setSort(e.target.value)}
+          >
+
+            <option value="">Default Sorting</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+
+          </select>
+
+        </div>
+
+        {loading ? (
+
+          <h2 className="message">
+            Loading products...
+          </h2>
+
+        ) : error ? (
+
+          <h2 className="message">
+            {error}
+          </h2>
+
+        ) : filteredProducts.length === 0 ? (
+
+          <h2 className="message">
+            No products found.
+          </h2>
+
+        ) : (
+
+          <div className="product-grid">
+
+            {filteredProducts.map(product => (
+
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+
+            ))}
+
+          </div>
+
+        )}
+
+      </div>
+
+    );
+
+  }
+
+  // Product details page
+
+  function Details() {
+
+    if (loading) {
+      return <h2 className="message">Loading details...</h2>;
+    }
+
+    if (error || !selectedProduct) {
+      return (
+        <div className="message">
+          <h2>{error || "Product not found."}</h2>
+          <button onClick={() => setPage("home")}>
+            Back to Home
+          </button>
+        </div>
+      );
+    }
+
+    return (
+
+      <div className="details-page">
+
+        <img
+          src={selectedProduct.image}
+          alt={selectedProduct.title}
+        />
+
+        <div className="details-info">
+
+          <button
+            className="back-button"
+            onClick={() => setPage("home")}
+          >
+            ← Back
+          </button>
+
+          <h1>{selectedProduct.title}</h1>
+
+          <h2 className="price">
+            ${selectedProduct.price.toFixed(2)}
+          </h2>
+
+          <p>
+            Category: {selectedProduct.category}
+          </p>
+
+          <p>
+            Rating: ⭐ {selectedProduct.rating.rate} / 5
+          </p>
+
+          <p>
+            Reviews: {selectedProduct.rating.count}
+          </p>
+
+          <h3>Description</h3>
+
+          <p>{selectedProduct.description}</p>
+
+          <button onClick={() => addToCart(selectedProduct)}>
+            Add to Cart
+          </button>
+
+          <button
+            style={{ marginLeft: "10px" }}
+            onClick={() => setPage("cart")}
+          >
+            Go to Cart
+          </button>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
+  // Cart page
+
+  function Cart() {
+
+    if (cart.length === 0) {
+
+      return (
+
+        <div className="empty-cart">
+
+          <h1>Your Cart is Empty 🛒</h1>
+
+          <p>You haven't added any products yet.</p>
+
+          <button
+            className="shop-button"
+            onClick={() => setPage("home")}
+          >
+            Continue Shopping
+          </button>
+
+        </div>
+
+      );
+
+    }
+
+    return (
+
+      <div className="container">
+
+        <h1 className="section-title">
+          Shopping Cart
+        </h1>
+
+        <div className="cart-container">
+
+          <div className="cart-items">
+
+            {cart.map(item => (
+
+              <div className="cart-item" key={item.id}>
+
+                <img
+                  src={item.image}
+                  alt={item.title}
+                />
+
+                <div className="cart-info">
+
+                  <h3>{item.title}</h3>
+
+                  <p>
+                    Price: ${item.price.toFixed(2)}
+                  </p>
+
+                  <p>
+                    Item Total: $
+                    {(item.price * item.quantity).toFixed(2)}
+                  </p>
+
+                  <div className="quantity">
+
+                    <button
+                      onClick={() => decreaseQuantity(item.id)}
+                    >
+                      -
+                    </button>
+
+                    <span>{item.quantity}</span>
+
+                    <button
+                      onClick={() => increaseQuantity(item.id)}
+                    >
+                      +
+                    </button>
+
+                  </div>
+
+                  <button
+                    className="remove-button"
+                    onClick={() => removeItem(item.id)}
+                  >
+                    Remove
+                  </button>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+          <div className="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <p>Items: {cartCount}</p>
+
+            <h3>
+              Grand Total: ${cartTotal.toFixed(2)}
+            </h3>
+
+            <button
+              onClick={() => alert("Order placed successfully!")}
+            >
+              Checkout
+            </button>
+
+            <br/><br/>
+
+            <button
+              onClick={() => setPage("home")}
+            >
+              Continue Shopping
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    );
+
+  }
+
+  // 404 page
+
+  function NotFound() {
+
+    return (
+
+      <div className="empty-cart">
+
+        <h1>404 - Page Not Found</h1>
+
+        <p>Sorry, this page does not exist.</p>
+
+        <button onClick={() => setPage("home")}>
+          Back to Home
+        </button>
+
+      </div>
+
+    );
+
+  }
+
+  return (
+
+    <>
+
+      <Navbar />
+
+      {page === "home" && <Home />}
+
+      {page === "details" && <Details />}
+
+      {page === "cart" && <Cart />}
+
+      {page === "404" && <NotFound />}
+
+      <footer>
+        <p>
+          © 2026 ShopEase. All Rights Reserved.
+        </p>
+      </footer>
+
+    </>
+
+  );
+
+}
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(<App />);
+
+</script>
+
+</body>
+</html>
